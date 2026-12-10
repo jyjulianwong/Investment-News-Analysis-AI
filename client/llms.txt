@@ -1,0 +1,18 @@
+# Investment News Analysis AI
+
+> A GitHub Pages web app plus AWS serverless stack. The user submits ("bookmarks") news snippets during the day; an automated pipeline analyses them with LLMs and publishes AI-generated investment analysis reports. The web client is static; reports are viewable at the reports page.
+
+## Use
+
+- [Web app](https://investment-news-analysis-ai.jyjwong.com/): Submit news snippets.
+- [Reports](https://investment-news-analysis-ai.jyjwong.com/reports.html): Browse generated analysis reports.
+
+## Docs and source
+
+- [README](https://github.com/jyjulianwong/Investment-News-Analysis-AI/blob/main/README.md): Architecture (API Gateway + FastAPI Lambda, S3, EventBridge-scheduled LangGraph Lambda) and setup.
+- [Architecture](https://github.com/jyjulianwong/Investment-News-Analysis-AI/blob/main/ARCHITECTURE.md): Detailed design.
+- [GitHub repository](https://github.com/jyjulianwong/Investment-News-Analysis-AI): Source code.
+
+## Optional
+
+- [Investment AI Suite](https://investment-ai-suite.jyjwong.com/): The wider suite this project belongs to.
