@@ -15,6 +15,12 @@ from fastapi import Header, HTTPException
 from jwt import PyJWKClient
 
 OBSIDIAN_ISSUER = os.environ.get("OBSIDIAN_ISSUER", "https://auth.jyjwong.com")
+# This service's own identifier. Obsidian stamps the audience a client asked
+# for into the token's `aud` claim, and tokens minted for any other service
+# are rejected here — so a token sent to a different Obsidian-trusting API
+# can't be replayed against this one. Must be in Obsidian's `allowed_audiences`
+# and match the `audience` the client requests (client/index.html).
+OBSIDIAN_AUDIENCE = os.environ.get("OBSIDIAN_AUDIENCE", "investment-news-analysis-ai")
 # Deliberately a separate domain from OBSIDIAN_ISSUER, not a path under it:
 # auth.jyjwong.com requires a client certificate for every route (API
 # Gateway enforces mTLS per-domain, not per-route), so a resource server
@@ -41,7 +47,8 @@ def require_device(authorization: str = Header(...)) -> str:
             signing_key.key,
             algorithms=["RS256"],
             issuer=OBSIDIAN_ISSUER,
-            options={"require": ["exp", "iat", "sub", "iss"]},
+            audience=OBSIDIAN_AUDIENCE,
+            options={"require": ["exp", "iat", "sub", "iss", "aud"]},
         )
     except jwt.PyJWTError as exc:
         raise HTTPException(status_code=401, detail=f"Invalid token: {exc}") from exc
