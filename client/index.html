@@ -277,9 +277,16 @@
   // without an authorized cert, the request simply fails (no cert to offer, or
   // the picker is dismissed), which surfaces as a normal submission error below.
   const OBSIDIAN_ISSUER = "https://auth.jyjwong.com";
+  // Must match the server's OBSIDIAN_AUDIENCE (server/obsidian_auth.py) and be
+  // in Obsidian's allowed_audiences. Sent as a query param, not a JSON body,
+  // so the request stays "simple" CORS — a preflight carries no client cert.
+  const OBSIDIAN_AUDIENCE = "investment-news-analysis-ai";
 
   async function getObsidianAccessToken() {
-    const resp = await fetch(`${OBSIDIAN_ISSUER}/auth/token`, { method: "POST" });
+    const resp = await fetch(
+      `${OBSIDIAN_ISSUER}/auth/token?audience=${encodeURIComponent(OBSIDIAN_AUDIENCE)}`,
+      { method: "POST" },
+    );
     if (!resp.ok) {
       throw new Error("Device not authorized to submit snippets");
     }
